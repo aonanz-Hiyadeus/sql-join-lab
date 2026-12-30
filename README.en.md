@@ -83,4 +83,8 @@ Queries stop after five seconds or more than 20,000 intermediate rows. Results s
 
 After editing the README files, run `npm ci --prefix tools` and `npm run readme --prefix tools`. Run `bash tools/package.sh` from the repository root to refresh the demo and ZIP. After editing source, first run `npm ci` and `bash rebuild.sh` inside `sql-join-lab/scripts`. The static site lives in `docs/`.
 
+## License
+
+SQL Join Lab uses the [MIT License](LICENSE). Third-party dependencies retain their respective licenses.
+
 [Skill instructions](sql-join-lab/SKILL.md) · [Third-party notices](sql-join-lab/THIRD_PARTY.md)

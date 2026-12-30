@@ -121,6 +121,8 @@ li{margin:6px 0}blockquote{margin:15px 0;border-left:4px solid #d1d9e0;padding:0
 </ul>
 <h2>维护</h2>
 <p>修改 README 后，在仓库根目录运行 <code>npm ci --prefix tools</code> 和 <code>npm run readme --prefix tools</code>。运行 <code>bash tools/package.sh</code>，更新展示站的 HTML 和 ZIP。修改源码后，先在 <code>sql-join-lab/scripts</code> 里执行 <code>npm ci</code> 和 <code>bash rebuild.sh</code>。展示站位于 <code>docs/</code>，可以直接打开，也可以作为静态站点托管。</p>
+<h2>许可证</h2>
+<p>本项目采用 <a href="ref/LICENSE.txt">MIT 许可证</a>。第三方依赖保留各自的许可证。</p>
 <p><a href="ref/SKILL.md">技能说明</a> · <a href="ref/THIRD_PARTY.md">第三方依赖声明</a></p>
 </main><main id="en" lang="en" hidden><h1>SQL Join Lab</h1>
 <p><strong>Trace a SQL result back to the rows that produced it.</strong> Connect columns, step through a query and inspect the records behind a count.</p>
@@ -224,6 +226,8 @@ node scripts/build.cjs schema.sql my-lab.html
 <p><strong>The HTML includes all sample values.</strong> Use synthetic or sanitized data before sharing. SQL runs in the browser. Files sent to an AI agent are subject to that service’s data settings.</p>
 <h2>Maintenance</h2>
 <p>After editing the README files, run <code>npm ci --prefix tools</code> and <code>npm run readme --prefix tools</code>. Run <code>bash tools/package.sh</code> from the repository root to refresh the demo and ZIP. After editing source, first run <code>npm ci</code> and <code>bash rebuild.sh</code> inside <code>sql-join-lab/scripts</code>. The static site lives in <code>docs/</code>.</p>
+<h2>License</h2>
+<p>SQL Join Lab uses the <a href="ref/LICENSE.txt">MIT License</a>. Third-party dependencies retain their respective licenses.</p>
 <p><a href="ref/SKILL.md">Skill instructions</a> · <a href="ref/THIRD_PARTY.md">Third-party notices</a></p>
 </main>
 <script>if(location.search.includes('lang=en')){document.documentElement.lang='en';document.getElementById('zh').hidden=true;document.getElementById('en').hidden=false}document.querySelector('main[hidden] #install').removeAttribute('id');if(location.hash==='#install')document.querySelector('#install').scrollIntoView()</script></html>

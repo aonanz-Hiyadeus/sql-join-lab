@@ -1,5 +1,6 @@
 const fs=require('fs'),{marked}=require('marked')
 const render=file=>marked.parse(fs.readFileSync(file,'utf8'))
+.replaceAll('href="LICENSE"', 'href="ref/LICENSE.txt"')
 .replaceAll('="docs/','="')
 .replaceAll('href="https://aonanz-hiyadeus.github.io/sql-join-lab/', 'href="')
 .replace(/href="([?#]|")/g, 'href="index.html$1').replace(/href="sql-join-lab\/(?:examples\/)?/g,'href="ref/')

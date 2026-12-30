@@ -91,4 +91,8 @@ node scripts/build.cjs schema.sql my-lab.html
 
 修改 README 后，在仓库根目录运行 `npm ci --prefix tools` 和 `npm run readme --prefix tools`。运行 `bash tools/package.sh`，更新展示站的 HTML 和 ZIP。修改源码后，先在 `sql-join-lab/scripts` 里执行 `npm ci` 和 `bash rebuild.sh`。展示站位于 `docs/`，可以直接打开，也可以作为静态站点托管。
 
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。第三方依赖保留各自的许可证。
+
 [技能说明](sql-join-lab/SKILL.md) · [第三方依赖声明](sql-join-lab/THIRD_PARTY.md)
