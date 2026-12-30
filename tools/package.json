@@ -1,0 +1,6 @@
+{
+  "name": "sql-join-lab-docs",
+  "private": true,
+  "scripts": { "readme": "cd .. && node tools/readme.cjs" },
+  "devDependencies": { "marked": "15.0.12" }
+}

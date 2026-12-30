@@ -1,0 +1,229 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README · SQL Join Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#1f2328;font:16px/1.65 -apple-system,"PingFang SC",sans-serif}
+main{max-width:940px;margin:28px auto;background:white;padding:clamp(18px,5vw,55px);border:1px solid #d1d9e0;border-radius:9px;overflow-wrap:anywhere}
+img{width:100%;border:1px solid #d1d9e0;border-radius:6px}
+h1,h2{border-bottom:1px solid #d8dee4;padding-bottom:8px}h1{margin-top:0}h2{margin-top:32px;font-size:23px}
+a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+pre,code{background:#f6f8fa;border-radius:5px;font:14px/1.6 Menlo,monospace}pre{padding:15px;overflow:auto}code{padding:2px 4px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 12px;border:1px solid #d1d9e0}tr:nth-child(even){background:#f6f8fa}
+li{margin:6px 0}blockquote{margin:15px 0;border-left:4px solid #d1d9e0;padding:0 16px;color:#59636e}
+@media(max-width:620px){table,th,td{font-size:12px;padding:5px}td code{font-size:11px}main{padding:12px}}
+</style><main id="zh"><h1>SQL Join Lab</h1>
+<p><strong>把一条 SQL 变成可以逐行检查的实验室。</strong> 拖动字段建连接，按步骤看行数变化，点结果追到原始记录。</p>
+<p><a href="readme.html?lang=en">English</a> · <a href="index.html">展示站</a> · <a href="lab.html?lang=zh">完整实验室</a> · <a href="sql-join-lab.zip">下载 Skill</a></p>
+<p><img src="img/zh-football-native.jpg" alt="足球库中，球员和进球通过编号连接，查询右侧展示每步行数"></p>
+<h2>从一个重复计数开始</h2>
+<p>11 号球员进了 3 球，领了 2 张牌。为什么查出来的进球数是 6？</p>
+<ol>
+<li>打开 <strong>足球库</strong>，在 SQL 编辑器上方选 <strong>Q19 · 重复计数</strong>。</li>
+<li>依次点两次 LEFT JOIN 对应的步骤。每粒进球都会配到两张牌。</li>
+<li>点结果里的 <strong>6</strong>。在数据溯源里看同一条进球记录出现了几次。</li>
+</ol>
+<p>先把进球和领牌分别按球员汇总，再连接两份统计。电商库里也有同样的问题。订单 101 的两笔付款共 60 元，和两条订单明细直接连接后，求和得到 120 元。</p>
+<h2>选一种用法</h2>
+<table>
+<thead>
+<tr>
+<th>我想做什么</th>
+<th>从哪里开始</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直接练习</td>
+<td>下载 <a href="lab.html?lang=zh">lab.html</a>，用浏览器打开。两个模拟库都在文件里，无需安装数据库。</td>
+</tr>
+<tr>
+<td>看哪些行会留下</td>
+<td>在展示站切换 INNER、LEFT、RIGHT、FULL，或打开实验室的「四种 JOIN」逐行检查。</td>
+</tr>
+<tr>
+<td>看自己的表</td>
+<td>下载 <a href="sql-join-lab.zip">Skill 压缩包</a>，或用下面的 Node.js 命令生成。</td>
+</tr>
+</tbody></table>
+<p>在 GitHub 仓库里浏览时，打开对应文件后选择 <strong>Download raw file</strong>。在本地预览或部署的展示站可以直接使用下载按钮。</p>
+<p><a id="install"></a></p>
+<h2>安装 Skill</h2>
+<p><a href="index.html#start">选择工具并复制命令</a> · <a href="sql-join-lab.zip">下载 ZIP</a></p>
+<p>终端命令直接从 GitHub 安装。选择方式二或三时，先把 ZIP 解压到项目根目录，确认有 <code>./sql-join-lab/SKILL.md</code>。用云端工具时，把文件夹放进远程项目。先检查脚本，如有旧版请备份。下面三种安装方式选一种即可。</p>
+<p><strong>方式一 · 终端安装</strong>　在项目根目录只运行所选工具的那一行，按提示确认项目内的目标路径。<a href="https://github.com/vercel-labs/skills">Skills CLI</a> 1.13.1 需要 Node.js 22.20+，首次使用 npx 可能需要联网。</p>
+<table>
+<thead>
+<tr>
+<th>AI 工具</th>
+<th>项目安装命令</th>
+<th>手动安装目标目录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Codex</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a codex --copy</code></td>
+<td><code>.agents/skills/sql-join-lab/</code></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a claude-code --copy</code></td>
+<td><code>.claude/skills/sql-join-lab/</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a cursor --copy</code></td>
+<td><code>.agents/skills/sql-join-lab/</code></td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a opencode --copy</code></td>
+<td><code>.agents/skills/sql-join-lab/</code></td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a github-copilot --copy</code></td>
+<td><code>.agents/skills/sql-join-lab/</code></td>
+</tr>
+<tr>
+<td>Devin</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a devin --copy</code></td>
+<td><code>.agents/skills/sql-join-lab/</code></td>
+</tr>
+</tbody></table>
+<p><strong>方式二 · 让 AI 安装</strong>　把下面这段话发给能读写项目的 AI。也可以在<a href="index.html#start">展示站</a>直接复制所选工具的专属提示词。</p>
+<blockquote>
+<p>请先检查 ./sql-join-lab/SKILL.md 和随附脚本。为 Claude Code 安装时把整个 sql-join-lab 文件夹复制到 .claude/skills/，为 Codex、Cursor、OpenCode、GitHub Copilot 或 Devin 安装时复制到 .agents/skills/。目标已存在就停下告诉我。检查目标里有 SKILL.md 和 scripts/build.cjs，不修改全局配置。</p>
+</blockquote>
+<p><strong>方式三 · 手动安装</strong>　把解压出的整个文件夹放到表中目标位置。确认目标目录下直接放着 SKILL.md。同一项目里使用 .agents 的五个工具共用一份文件。</p>
+<p>已用本地副本在隔离项目验证安装目录。实际加载还取决于客户端版本和工作区权限。生成 HTML 需要 Node.js。安装后在同一个项目开新会话，试试这句话。</p>
+<blockquote>
+<p>用 sql-join-lab 读取 schema.sql，用模拟数据生成一个离线 JOIN 实验室。</p>
+</blockquote>
+<h2>不用 AI 也能生成</h2>
+<p>在解压出的 <code>sql-join-lab</code> 目录内运行。已包含构建好的脚本，无需先装依赖。</p>
+<pre><code class="language-bash">node scripts/build.cjs examples/football-schema.sql football.html examples/join-cases.json
+</code></pre>
+<p>换成自己的表时，只需要包含 PostgreSQL CREATE TABLE 语句的文件。输出路径必须是新文件。</p>
+<pre><code class="language-bash">node scripts/build.cjs schema.sql my-lab.html
+</code></pre>
+<p>想放入样本和示例查询，可以在最后追加一个 JSON 文件路径。参考 <a href="ref/join-cases.json">足球配置</a> 和 <a href="ref/store.json">电商配置</a>。每行的值按建表时的列顺序填写。</p>
+<h2>工作区</h2>
+<ul>
+<li><strong>关系图</strong>　搜索字段，选择起点和终点找外键路径，也可以拖两个字段生成连接条件。</li>
+<li><strong>查询步骤</strong>　点圆圈设断点。播放到指定步骤，比较前后哪些行新增、消失或重复。</li>
+<li><strong>验证猜想</strong>　固定结果，修改样本后再比较。刷新会恢复原始样本，切库前请保存 SQL。</li>
+<li><strong>外观与导出</strong>　中英文切换，五套风格各有深浅色。支持全图或路径的 SVG、PNG 导出，导出沿用原配色。</li>
+</ul>
+<p><img src="img/zh-store-github.jpg" alt="电商示例中的订单、支付、明细与退款路径"></p>
+<h2>使用边界</h2>
+<ul>
+<li>结构解析支持简单表名、单列外键和复合主键。请将外键写进建表语句。暂不支持复合外键。</li>
+<li>浏览器使用 SQLite 执行单条 SELECT。逻辑步骤不等同于数据库的执行计划。暂不支持 WITH、派生表和集合运算。PostgreSQL 方言差异请在目标库核对。</li>
+<li>中间结果超过 20,000 行或运行超过 5 秒会停止。结果最多显示 300 行。复杂表达式、去重和聚合的来源可能无法可靠追踪。</li>
+<li><strong>HTML 内含全部样本值。</strong> 分享前请使用模拟或脱敏数据。离线 SQL 在浏览器运行，交给 AI 助手的文件则受对应服务的数据规则约束。</li>
+</ul>
+<h2>维护</h2>
+<p>修改 README 后，在仓库根目录运行 <code>npm ci --prefix tools</code> 和 <code>npm run readme --prefix tools</code>。运行 <code>bash tools/package.sh</code>，更新展示站的 HTML 和 ZIP。修改源码后，先在 <code>sql-join-lab/scripts</code> 里执行 <code>npm ci</code> 和 <code>bash rebuild.sh</code>。展示站位于 <code>docs/</code>，可以直接打开，也可以作为静态站点托管。</p>
+<p><a href="ref/SKILL.md">技能说明</a> · <a href="ref/THIRD_PARTY.md">第三方依赖声明</a></p>
+</main><main id="en" lang="en" hidden><h1>SQL Join Lab</h1>
+<p><strong>Trace a SQL result back to the rows that produced it.</strong> Connect columns, step through a query and inspect the records behind a count.</p>
+<p><a href="readme.html?lang=zh">简体中文</a> · <a href="index.html?lang=en">Showcase</a> · <a href="lab.html?lang=en">Open the lab</a> · <a href="sql-join-lab.zip">Download Skill</a></p>
+<p><img src="img/en-football-native.jpg" alt="Football database with a highlighted join and row counts"></p>
+<h2>Why did three goals turn into six?</h2>
+<p>Player 11 scored three goals and received two cards. In <strong>Football</strong>, choose <strong>Q19 · Double counting</strong>. Step through both LEFT JOINs, then click <strong>6</strong> in the output. Each goal paired with both cards.</p>
+<p>Aggregate goals and cards separately by player before joining the counts. Try the same idea in <strong>Retail</strong>. Joining two payment records to two order items turns a total of 60 into 120 for order 101.</p>
+<h2>Choose your starting point</h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Practice offline</td>
+<td>Download <a href="lab.html?lang=en">lab.html</a> and open it in a browser. Both sample databases are included.</td>
+</tr>
+<tr>
+<td>Compare join types</td>
+<td>Switch between INNER, LEFT, RIGHT and FULL on the showcase or choose JOIN types in the lab.</td>
+</tr>
+<tr>
+<td>Use your own schema</td>
+<td>Download the <a href="sql-join-lab.zip">Skill ZIP</a> or run the generator with Node.js.</td>
+</tr>
+</tbody></table>
+<p>On GitHub, select <strong>Download raw file</strong> on the file page. The showcase has direct download buttons.</p>
+<p><a id="install"></a></p>
+<h2>Install the Skill</h2>
+<p><a href="index.html?lang=en#start">Choose an agent and copy a command</a> · <a href="sql-join-lab.zip">Download ZIP</a></p>
+<p>Terminal installation pulls directly from GitHub. For options 2 and 3, extract the ZIP in your project root. For ZIP installs, check for <code>./sql-join-lab/SKILL.md</code>. For a remote agent, put the folder in its workspace. Review the files and back up any previous installation before proceeding.</p>
+<p><strong>Option 1 · Terminal.</strong> Run only the command for your tool from the project root. <a href="https://github.com/vercel-labs/skills">Skills CLI</a> 1.13.1 requires Node.js 22.20+. The first npx run may need internet access. Confirm the project destination when prompted.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Project install command</th>
+<th>Manual destination</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Codex</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a codex --copy</code></td>
+<td><code>.agents/skills/sql-join-lab/</code></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a claude-code --copy</code></td>
+<td><code>.claude/skills/sql-join-lab/</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a cursor --copy</code></td>
+<td><code>.agents/skills/sql-join-lab/</code></td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a opencode --copy</code></td>
+<td><code>.agents/skills/sql-join-lab/</code></td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a github-copilot --copy</code></td>
+<td><code>.agents/skills/sql-join-lab/</code></td>
+</tr>
+<tr>
+<td>Devin</td>
+<td><code>npx skills@1.13.1 add aonanz-Hiyadeus/sql-join-lab --skill sql-join-lab -a devin --copy</code></td>
+<td><code>.agents/skills/sql-join-lab/</code></td>
+</tr>
+</tbody></table>
+<p><strong>Option 2 · Ask your agent.</strong> Give a workspace-enabled agent the prompt below. The <a href="index.html?lang=en#start">installer</a> also prepares a prompt for each tool.</p>
+<blockquote>
+<p>Review ./sql-join-lab/SKILL.md and the bundled scripts. Copy the whole folder into .claude/skills/ for Claude Code or .agents/skills/ for the other five tools listed above. Stop if the target already exists. Verify SKILL.md and scripts/build.cjs. Leave global settings unchanged.</p>
+</blockquote>
+<p><strong>Option 3 · Manual.</strong> Copy the entire extracted folder to the target in the table. SKILL.md should be directly inside the target. The five tools using .agents share one copy in the same project.</p>
+<p>The project paths were verified using local copies in isolated projects. Agent discovery depends on client support and workspace permissions. Open a new session in this project and try the prompt below. Generating HTML requires Node.js.</p>
+<blockquote>
+<p>Use sql-join-lab to turn schema.sql into an offline JOIN lab with synthetic data.</p>
+</blockquote>
+<h2>Generate without an agent</h2>
+<p>Run these commands inside the extracted <code>sql-join-lab</code> folder. The generator is prebuilt.</p>
+<pre><code class="language-bash">node scripts/build.cjs examples/football-schema.sql football.html examples/join-cases.json
+node scripts/build.cjs schema.sql my-lab.html
+</code></pre>
+<p>Use a new output filename and PostgreSQL CREATE TABLE statements. The optional JSON file supplies sample rows in column order, labels, cases and queries. See <a href="ref/join-cases.json">football</a> and <a href="ref/store.json">retail</a>.</p>
+<h2>In the lab</h2>
+<ul>
+<li>Search for columns, follow foreign keys or drag between tables to build a join.</li>
+<li>Set breakpoints on logical steps. Compare rows added, dropped or repeated.</li>
+<li>Pin a result and edit sample values to test a hypothesis. Reloading restores samples. Save your query before changing databases.</li>
+<li>Choose English or Chinese and five light/dark styles. Export the full map or a path as SVG or PNG in the original palette.</li>
+</ul>
+<p><img src="img/en-store-github.jpg" alt="Retail database with twelve tables"></p>
+<h2>Limits and privacy</h2>
+<p>Use simple identifiers and single-column foreign keys inside CREATE TABLE statements. Composite primary keys are supported. The offline SQLite engine handles one SELECT with direct joins. WITH, derived tables and set operations are unsupported. Logical steps differ from physical query plans. Check dialect differences in your target database.</p>
+<p>Queries stop after five seconds or more than 20,000 intermediate rows. Results show up to 300 rows. Complex expressions, aggregates and DISTINCT may limit lineage.</p>
+<p><strong>The HTML includes all sample values.</strong> Use synthetic or sanitized data before sharing. SQL runs in the browser. Files sent to an AI agent are subject to that service’s data settings.</p>
+<h2>Maintenance</h2>
+<p>After editing the README files, run <code>npm ci --prefix tools</code> and <code>npm run readme --prefix tools</code>. Run <code>bash tools/package.sh</code> from the repository root to refresh the demo and ZIP. After editing source, first run <code>npm ci</code> and <code>bash rebuild.sh</code> inside <code>sql-join-lab/scripts</code>. The static site lives in <code>docs/</code>.</p>
+<p><a href="ref/SKILL.md">Skill instructions</a> · <a href="ref/THIRD_PARTY.md">Third-party notices</a></p>
+</main>
+<script>if(location.search.includes('lang=en')){document.documentElement.lang='en';document.getElementById('zh').hidden=true;document.getElementById('en').hidden=false}document.querySelector('main[hidden] #install').removeAttribute('id');if(location.hash==='#install')document.querySelector('#install').scrollIntoView()</script></html>

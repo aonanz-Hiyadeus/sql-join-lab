@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL Join Lab · 交互式 SQL 实验室</title>
+<meta name="description" content="切换四种 JOIN，追踪查询结果，下载离线 SQL 实验室或用 Skill 生成自己的数据库关系图。">
+<link rel="stylesheet" href="site.css?v=pages">
+<header id="top"><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="14" cy="15" r="11"/><circle cx="26" cy="15" r="11"/><path d="M20 6Q30 15 20 24Q10 15 20 6" fill="currentColor" stroke="none"/></svg>SQL Join Lab</a>
+<a href="#tour" data-en="Explore">看演示</a><a href="#start" data-en="Get started">开始使用</a><a href="readme.html">README ↗</a><button id="lang">EN</button><a class="button compact" href="lab.html" data-en="Open lab ↗">打开实验室 ↗</a></nav></header>
+<main>
+<section class="hero"><div class="wrap grid">
+<div class="pitch"><div class="kicker"><i></i>SQL JOIN LAB　/　V3</div>
+<h1 data-en="See what">看懂 JOIN，</h1><h1 class="accent" data-en="a JOIN keeps.">从一行开始。</h1>
+<p data-en="Switch join types to see which rows survive. Then trace a result back to the records that produced it.">换一种 JOIN，看看哪些行留下了。再点一个结果，追到它来自哪几条记录。</p>
+<div class="actions"><a class="button" href="lab.html" data-en="Try the lab ↗">打开实验室 ↗</a><a class="button outline" href="#start" data-en="Install Skill">安装 Skill</a></div>
+<small data-en="No sign-in · Runs locally · One HTML file">无需登录　·　本地运行　·　单个 HTML 文件</small>
+</div>
+<div class="console">
+<div class="bar"><span class="live" data-en="LIVE EXAMPLE">交互示例</span><span data-en="Football · 4 games, grouped by match">足球库 · 选取 4 场汇总</span></div>
+<div class="tabs" id="types"><button>INNER</button><button>LEFT</button><button>RIGHT</button><button>FULL</button></div>
+<div class="board">
+<div class="tbl"><div>goals <em data-en="Goals">进球数</em></div><div>101<b>3</b></div><div>103<b>3</b></div><div>105<b>4</b></div></div>
+<svg viewBox="0 0 120 160" preserveAspectRatio="none" aria-hidden="true"><g stroke="#74ebce" stroke-width="2" fill="#74ebce"><path d="M0 60H120M0 100C70 100 50 140 120 140" fill="none"/><circle cy="60" cx="3" r="3"/><circle cy="60" cx="117" r="3"/><circle cy="100" cx="3" r="3"/><circle cy="140" cx="117" r="3"/></g><g fill="none" stroke="#f7c780" stroke-dasharray="4 4" stroke-width="2"><path id="L" d="M0 140H45"/><path id="R" d="M120 100H80"/></g></svg>
+<div class="tbl"><div>cards <em data-en="Cards">领牌数</em></div><div>101<b>2</b></div><div>102<b>2</b></div><div>103<b>2</b></div></div>
+</div>
+<div class="sql"><div><span id="op"></span> JOIN USING (match_id)</div><small data-en="Match · Goals / Cards">场次 · 进球 / 领牌</small></div>
+<div aria-live="polite"><div class="results" id="results"></div><p id="reason"></p></div>
+</div>
+</div></section>
+<section class="wrap section" id="tour">
+<div class="kicker">01　/　WORKSPACE</div><div class="heading"><h2 data-en="Follow a query, step by step.">跟着一条查询，走完每一步。</h2><a href="lab.html#join" data-en="Compare all four joins ↗">逐行对比四种 JOIN ↗</a></div>
+<div class="tour">
+<div class="side">
+<button data-db="football"><strong data-en="Football · 6 tables">足球库 · 6 张表</strong><span data-en="Why does player 11 have six rows for three goals? Run Q19 and trace the count.">11 号球员进了 3 球，为什么数出 6 行？选 Q19，点结果查来源。</span></button>
+<button data-db="store"><strong data-en="Retail · 12 tables">电商库 · 12 张表</strong><span data-en="Order 101 was paid in two parts. Find out why 60 becomes 120 after a join.">订单 101 分两次付清。选「实付被重复计算」，看看 60 元怎么变成 120 元。</span></button>
+<div class="label" data-en="Preview a style">切换风格预览</div>
+<div id="styles"><button data-style="native" data-en="Original">原生</button><button data-style="terminal" data-en="Terminal">极客</button><button data-style="github">GitHub</button><button data-style="cyber" data-en="Cyberpunk 2077">赛博朋克 2077</button><button data-style="atlas" data-en="Jiangshan">江山时序</button></div>
+<a id="open" class="button" href="lab.html" data-en="Open this workspace ↗">进入这个工作区 ↗</a>
+</div>
+<a id="shot" href="lab.html"><img src="img/zh-football-native.jpg" width="1390" height="930" alt="SQL Join Lab"></a>
+</div>
+</section>
+<section id="start"><div class="wrap section">
+<div class="kicker">02　/　GET STARTED</div>
+<div class="heading"><h2 data-en="Install SQL Join Lab">安装 SQL Join Lab</h2><a href="readme.html#install" data-en="Installation guide ↗">安装说明 ↗</a></div>
+<div class="installer">
+<div id="agents" role="group" aria-label="AI">
+<button data-agent="codex">Codex</button><button data-agent="claude-code">Claude Code</button><button data-agent="cursor">Cursor</button><button data-agent="opencode">OpenCode</button><button data-agent="github-copilot">GitHub Copilot</button><button data-agent="devin">Devin</button>
+</div>
+<div class="installBody">
+<div class="prepare"><div><b data-en="Get the Skill files">先准备 Skill 文件</b><p data-en="Extract the ZIP into your project. Check that sql-join-lab/SKILL.md is there. In a cloud workspace, put the folder in the remote project.">把 ZIP 解压到项目根目录，确认有 sql-join-lab/SKILL.md。用云端工具时，把文件夹放进远程项目。</p></div><a class="button" download href="sql-join-lab.zip" data-en="↓ Download ZIP">↓ 下载 ZIP</a></div>
+<div id="methods" role="group" aria-label="Install">
+<button data-method="cli" data-en="Terminal">终端命令</button><button data-method="ask" data-en="Ask your agent">让 AI 安装</button><button data-method="manual" data-en="Manual">手动安装</button>
+</div>
+<p id="how"></p>
+<div class="copy"><code id="prompt" dir="ltr"></code><button id="copy"></button></div>
+<div class="destination"><span id="scope"></span><code id="dest"></code></div>
+<div id="tip"></div>
+</div></div>
+<div class="practice"><div><b data-en="Just want to practice SQL?">只想练 SQL？</b><p data-en="The offline HTML includes both databases. Open it directly without an AI tool or Node.js.">离线版自带两个数据库，用浏览器直接打开，无需安装 AI 工具或 Node.js。</p></div><a class="button" download="sql-join-lab.html" href="lab.html" data-en="↓ Offline HTML">↓ 下载离线 HTML</a></div>
+<details><summary data-en="How do I use the Skill after installing?">装好后怎么用？</summary><p data-en="Open a new session in the same project and try the prompt below. Generating HTML requires Node.js.">在同一个项目开启新会话，试试下面这句话。生成 HTML 需要 Node.js。</p><div class="copy"><code id="example" data-en="Use sql-join-lab to read schema.sql and generate an offline JOIN lab with synthetic data.">用 sql-join-lab 读取 schema.sql，用模拟数据生成一个离线 JOIN 实验室。</code><button id="copyExample" data-en="Copy example">复制示例</button></div></details>
+<details><summary data-en="What runs on my machine?">我的数据会传到哪里？</summary><p data-en="The offline page runs SQL in your browser with SQLite. All sample values are embedded in the HTML. Use synthetic data before sharing. If using an AI agent, check its data settings before sending it any files.">离线页面用浏览器里的 SQLite 执行 SQL。样本值会写进 HTML，分享前请换成模拟数据。若交给 AI 助手生成，先确认它的数据处理设置。</p></details>
+<details><summary data-en="Can I use PostgreSQL syntax?">支持哪些 SQL？</summary><p data-en="Use a single SELECT with direct joins. The step view does not support WITH, derived tables or set operations. Verify dialect differences in your target database.">支持单条 SELECT 和直接表连接。分步演示暂不支持 WITH、派生表和集合运算。方言差异请在目标数据库核对。</p></details>
+</div></section>
+</main><footer class="wrap"><b>SQL Join Lab</b><a href="https://github.com/aonanz-Hiyadeus/sql-join-lab">GitHub ↗</a><a href="readme.html">README ↗</a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+<script src="site.js?v=pages"></script>
+</html>

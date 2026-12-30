@@ -1,0 +1,427 @@
+{
+  "rows": {
+    "teams": [
+      [
+        10,
+        "Japan"
+      ],
+      [
+        20,
+        "Brazil"
+      ],
+      [
+        30,
+        "France"
+      ],
+      [
+        40,
+        "Ghana"
+      ]
+    ],
+    "matches": [
+      [
+        101,
+        "2025-06-01"
+      ],
+      [
+        102,
+        "2025-06-02"
+      ],
+      [
+        103,
+        "2025-06-03"
+      ],
+      [
+        104,
+        "2025-06-03"
+      ],
+      [
+        105,
+        "2025-06-06"
+      ],
+      [
+        106,
+        "2025-06-08"
+      ]
+    ],
+    "involves": [
+      [
+        101,
+        10,
+        true
+      ],
+      [
+        101,
+        20,
+        false
+      ],
+      [
+        102,
+        30,
+        true
+      ],
+      [
+        102,
+        40,
+        false
+      ],
+      [
+        103,
+        20,
+        true
+      ],
+      [
+        103,
+        30,
+        false
+      ],
+      [
+        104,
+        40,
+        true
+      ],
+      [
+        104,
+        10,
+        false
+      ],
+      [
+        105,
+        10,
+        true
+      ],
+      [
+        105,
+        30,
+        false
+      ],
+      [
+        106,
+        20,
+        true
+      ],
+      [
+        106,
+        40,
+        false
+      ]
+    ],
+    "players": [
+      [
+        11,
+        "Aki",
+        10,
+        "1990-05-01",
+        "FW"
+      ],
+      [
+        12,
+        "Ren",
+        10,
+        "1991-05-02",
+        "MF"
+      ],
+      [
+        13,
+        "Hana",
+        10,
+        "1992-05-03",
+        "GK"
+      ],
+      [
+        21,
+        "Bia",
+        20,
+        "1993-05-04",
+        "FW"
+      ],
+      [
+        22,
+        "Leo",
+        20,
+        "1994-05-05",
+        "DF"
+      ],
+      [
+        23,
+        "Caio",
+        20,
+        "1995-05-06",
+        "GK"
+      ],
+      [
+        31,
+        "Lou",
+        30,
+        "1996-05-07",
+        "FW"
+      ],
+      [
+        32,
+        "Noa",
+        30,
+        "1997-05-08",
+        "MF"
+      ],
+      [
+        41,
+        "Ayo",
+        40,
+        "1990-05-09",
+        "FW"
+      ],
+      [
+        42,
+        "Jo",
+        40,
+        "1991-05-10",
+        "DF"
+      ]
+    ],
+    "goals": [
+      [
+        1,
+        101,
+        21,
+        12
+      ],
+      [
+        2,
+        101,
+        11,
+        52
+      ],
+      [
+        3,
+        101,
+        11,
+        78
+      ],
+      [
+        4,
+        103,
+        22,
+        45
+      ],
+      [
+        5,
+        103,
+        31,
+        46
+      ],
+      [
+        6,
+        103,
+        32,
+        88
+      ],
+      [
+        7,
+        104,
+        11,
+        13
+      ],
+      [
+        8,
+        104,
+        41,
+        76
+      ],
+      [
+        9,
+        105,
+        12,
+        9
+      ],
+      [
+        10,
+        105,
+        31,
+        32
+      ],
+      [
+        11,
+        105,
+        31,
+        55
+      ],
+      [
+        12,
+        105,
+        12,
+        83
+      ],
+      [
+        13,
+        106,
+        21,
+        8
+      ],
+      [
+        14,
+        106,
+        21,
+        35
+      ],
+      [
+        15,
+        106,
+        41,
+        59
+      ]
+    ],
+    "cards": [
+      [
+        1,
+        101,
+        11,
+        "yellow"
+      ],
+      [
+        2,
+        101,
+        22,
+        "yellow"
+      ],
+      [
+        3,
+        102,
+        31,
+        "red"
+      ],
+      [
+        4,
+        102,
+        42,
+        "yellow"
+      ],
+      [
+        5,
+        103,
+        22,
+        "red"
+      ],
+      [
+        6,
+        103,
+        32,
+        "yellow"
+      ],
+      [
+        7,
+        104,
+        11,
+        "yellow"
+      ],
+      [
+        8,
+        104,
+        12,
+        "red"
+      ],
+      [
+        9,
+        106,
+        21,
+        "yellow"
+      ],
+      [
+        10,
+        106,
+        41,
+        "yellow"
+      ]
+    ]
+  },
+  "names": {
+    "teams": "球队",
+    "players": "球员",
+    "matches": "比赛",
+    "involves": "参赛",
+    "goals": "进球",
+    "cards": "领牌"
+  },
+  "labels": {
+    "id": "编号",
+    "name": "姓名",
+    "country": "国家",
+    "played_on": "比赛日期",
+    "match": "比赛",
+    "team": "球队",
+    "is_home": "是否主队",
+    "member_of": "所属球队",
+    "position": "位置",
+    "birthday": "生日",
+    "scored_by": "进球人",
+    "scored_in": "比赛",
+    "time_scored": "进球分钟",
+    "given_in": "比赛",
+    "given_to": "领牌人",
+    "card_type": "牌色",
+    "teams.id": "球队编号",
+    "matches.id": "比赛编号",
+    "players.id": "球员编号",
+    "goals.id": "进球编号",
+    "cards.id": "牌编号",
+    "involves.match": "比赛编号",
+    "involves.team": "球队编号",
+    "goals.scored_in": "比赛编号",
+    "cards.given_in": "比赛编号"
+  },
+  "cases": [
+    {
+      "title": "四种 JOIN 对比",
+      "a": "goals.scored_in",
+      "b": "cards.given_in",
+      "note": "按比赛配对。105 场有球没牌，102 场有牌没球。"
+    },
+    {
+      "title": "Q07 · 找主队",
+      "a": "involves.team",
+      "b": "teams.id",
+      "filter": [
+        "is_home",
+        true
+      ],
+      "wrong": "involves.match",
+      "note": "只看主队记录。match 存比赛编号，team 存球队编号。"
+    },
+    {
+      "title": "Q19 · 重复计数",
+      "a": "goals.scored_by",
+      "b": "cards.given_to",
+      "filter": [
+        "scored_by",
+        11
+      ],
+      "note": "球员 11 的每一粒进球都会匹配他的每一张牌。对结果直接数行会重复计算进球。"
+    },
+    {
+      "title": "Q08 · 找比赛日期",
+      "a": "goals.scored_in",
+      "b": "matches.id",
+      "wrong": "goals.scored_by",
+      "note": "用比赛编号找日期。一场比赛可以对应多粒进球。"
+    }
+  ],
+  "title": "足球数据库",
+  "source": "模拟赛程 · 6 场比赛",
+  "queries": [
+    [
+      "完整流程",
+      "SELECT p.id, p.name, COUNT(g.id) AS total\nFROM players p\nLEFT JOIN goals g ON p.id = g.scored_by\nWHERE p.id < 40\nGROUP BY p.id, p.name\nHAVING COUNT(g.id) >= 2\nORDER BY total DESC, p.id"
+    ],
+    [
+      "Q07 · 错连",
+      "SELECT i.match, t.country\nFROM involves i\nJOIN teams t ON t.id = i.match\nWHERE i.is_home = TRUE"
+    ],
+    [
+      "Q16 · 漏掉零值",
+      "SELECT p.id, COUNT(g.id) AS total\nFROM players p\nJOIN goals g ON p.id = g.scored_by\nGROUP BY p.id\nORDER BY p.id"
+    ],
+    [
+      "Q19 · 重复计数",
+      "SELECT p.id, COUNT(g.id) AS goals,\n       COUNT(c.id) AS cards\nFROM players p\nLEFT JOIN goals g ON g.scored_by = p.id\nLEFT JOIN cards c ON c.given_to = p.id\nWHERE p.id = 11\nGROUP BY p.id"
+    ]
+  ]
+}

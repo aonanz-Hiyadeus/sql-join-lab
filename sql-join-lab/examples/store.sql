@@ -1,0 +1,12 @@
+create table regions(id int primary key, name text not null);
+create table customers(id int primary key, name text not null, region_id int not null references regions);
+create table stores(id int primary key, name text not null, region_id int not null references regions);
+create table categories(id int primary key, name text not null);
+create table vendors(id int primary key, name text not null);
+create table products(id int primary key, name text not null, category_id int references categories, vendor_id int references vendors);
+create table orders(id int primary key, customer_id int not null references customers, store_id int not null references stores, ordered_on date not null);
+create table items(id int primary key, order_id int not null references orders, product_id int not null references products, qty int not null, price int not null);
+create table payments(id int primary key, order_id int not null references orders, paid int not null);
+create table refunds(id int primary key, item_id int not null references items, amount int not null);
+create table shipments(id int primary key, order_id int references orders, destination int references regions, status text);
+create table reviews(id int primary key, customer_id int references customers, product_id int references products, rating int);

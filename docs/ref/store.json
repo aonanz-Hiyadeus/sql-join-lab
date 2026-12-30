@@ -1,0 +1,20 @@
+{
+"title":"电商数据库","source":"模拟交易 · 金额单位为元",
+"names":{"regions":"地区","customers":"顾客","stores":"门店","categories":"分类","vendors":"供应商","products":"商品","orders":"订单","items":"订单明细","payments":"支付","refunds":"退款","shipments":"物流","reviews":"评价"},
+"labels":{"name":"名称","id":"编号","region_id":"所在地区","customer_id":"顾客","store_id":"门店","category_id":"分类","vendor_id":"供应商","order_id":"订单","product_id":"商品","item_id":"明细编号","qty":"数量","price":"单价","paid":"实付","amount":"退款金额","destination":"收货地区","status":"状态","ordered_on":"下单日期","rating":"评分"},
+"rows":{
+"regions":[[1,"珠海"],[2,"广州"],[3,"深圳"]],
+"customers":[[11,"阿晴",1],[12,"小凌",2],[13,"大宇",3],[14,"小青",1]],
+"stores":[[21,"海滨店",1],[22,"天河店",2]],
+"vendors":[[31,"青禾"],[32,"木棉"]],
+"categories":[[41,"文具"],[42,"家居"]],
+"products":[[51,"钢笔",41,31],[52,"笔记本",41,31],[53,"玻璃杯",42,32],[54,"台灯",42,32]],
+"orders":[[101,11,21,"2026-09-01"],[102,12,21,"2026-09-02"],[103,11,22,"2026-09-03"],[104,13,22,"2026-09-03"],[105,12,22,"2026-09-04"]],
+"items":[[201,101,51,2,25],[202,101,52,1,10],[203,102,53,1,35],[204,103,52,3,10],[205,103,53,2,35],[206,104,51,1,25],[207,105,52,1,10]],
+"payments":[[301,101,40],[302,101,20],[303,102,35],[304,103,100],[305,104,25]],
+"refunds":[[401,201,25],[402,205,35],[403,205,35]],
+"shipments":[[501,101,1,"已签收"],[502,102,2,"已签收"],[503,103,3,"已签收"],[504,104,3,"运输中"]],
+"reviews":[[601,11,51,5],[602,12,53,4],[603,11,52,5]]},
+"cases":[{"title":"订单与付款","a":"orders.id","b":"payments.order_id","note":"订单 101 分两次支付，105 尚未付款。"},{"title":"明细与退款","a":"items.id","b":"refunds.item_id","note":"明细 205 对应两条退款。"}],
+"queries":[["哪些商品被退过","SELECT p.name, SUM(r.amount) AS returned\nFROM products p\nJOIN items i ON p.id = i.product_id\nJOIN refunds r ON i.id = r.item_id\nGROUP BY p.name\nORDER BY returned DESC"],["实付被重复计算","SELECT o.id, SUM(p.paid) AS paid\nFROM orders o\nJOIN payments p ON p.order_id = o.id\nJOIN items i ON o.id = i.order_id\nGROUP BY o.id ORDER BY o.id"],["未付款订单","SELECT o.id, c.name FROM orders o\nJOIN customers c ON c.id = o.customer_id\nLEFT JOIN payments p ON p.order_id = o.id\nWHERE p.id IS NULL"]]
+}
